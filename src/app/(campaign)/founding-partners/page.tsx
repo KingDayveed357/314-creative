@@ -149,7 +149,7 @@ export default function FoundingPartnersPage() {
               <text className="lab" x="180" y="176">Content</text>
             </svg>
           </div>
-          <p className="note scene-note">Illustration. Ibi&apos;s Kitchen is a made-up business, not a client.</p>
+          {/* <p className="note scene-note">Illustration. Ibi&apos;s Kitchen is a made-up business, not a client.</p> */}
         </div>
         <div className="cut zig back to-sun" aria-hidden="true"></div><div className="cut zig to-bg" aria-hidden="true"></div>
       </header>

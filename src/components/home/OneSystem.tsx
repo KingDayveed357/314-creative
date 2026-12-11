@@ -153,9 +153,9 @@ export function OneSystem({ steps }: { steps: Step[] }) {
               Same mark, colours and type, everywhere a customer looks.
             </span>
           </div>
-          <figcaption className="mt-3 text-[14px] text-muted">
+          {/* <figcaption className="mt-3 text-[14px] text-muted">
             Illustration. Ada&apos;s Bakery is a made-up business, not a client.
-          </figcaption>
+          </figcaption> */}
         </figure>
       </div>
     </section>
