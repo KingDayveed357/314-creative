@@ -1,36 +1,60 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 314 Creative website
 
-## Getting Started
+Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4. Strategy and design documents are in the folder above this one.
 
-First, run the development server:
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local   # then fill in the values you have
+npm run dev                  # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+`npm run build`, `npm run lint` and `npx tsc --noEmit` should all pass before anything ships.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## How it's organised
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+src/
+  app/
+    layout.tsx                 root: fonts, metadata, tokens (globals.css)
+    globals.css                design tokens: main (Painted Daylight) + campaign (Founding Partners)
+    (main)/                    the 314 Creative site, with header and footer
+      page.tsx                 homepage (built from the approved canvas design)
+      services, work, studio, contact, collective, privacy
+                               placeholders: designed on the canvas, not built yet
+    (campaign)/                no site header/footer, so campaign pages can be shared alone
+      founding-partners/
+        page.tsx               the programme page (ported from the standalone HTML)
+        founding-partners.css  campaign styles, scoped under .fp
+        ApplicationForm.tsx    client form (validation messages, fallback to WhatsApp)
+        actions.ts             server action: validates, then forwards to the Google Apps Script
+  components/
+    paint/Paint.tsx            the painted layer (STAND-IN until the sign painter's originals exist)
+    site/                      header, footer, mobile menu
+    home/                      hero signboard, drift diagram
+    ui/PictureSlot.tsx         placeholder for real photography
+  config/site.ts               studio facts: WhatsApp, dates, nav. Empty values are hidden, never invented
+```
 
-## Learn More
+`/partners` redirects to `/founding-partners`, for Instagram bios and WhatsApp.
 
-To learn more about Next.js, take a look at the following resources:
+## Rules for this codebase
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- **Honest content.** No invented clients, testimonials, numbers or dates. Unknown values stay `[PLACEHOLDER]` or come from `config/site.ts`/env, and the page hides them while they're empty.
+- **The painted layer** goes only through `components/paint/Paint.tsx`, at most once per screen. When the hand-painted originals arrive, swap them in there.
+- **Campaign vs main.** The campaign keeps its own look (hibiscus, teal, Big Shoulders). Don't restyle it to match the main site.
+- **Photos.** `PictureSlot` marks where real photos go. Never use stock or generated images of "our team" or "our work".
+- **Motion.** Durations and easing live in `globals.css`. Respect `prefers-reduced-motion`. GSAP and 3D come in only where the approved design needs them.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Founding Partners applications
 
-## Deploy on Vercel
+The form posts to a server action, which forwards to a Google Apps Script. The script saves each application to a private Google Sheet and sends emails to the team and the applicant. Set it up with `../founding-partners/apps-script/SETUP.md`, then put the web app URL in `APPLICATIONS_ENDPOINT`. If the endpoint is missing or down, applicants are offered WhatsApp instead, so nothing is lost silently.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Still to build (in order)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Services, Work, case study template, Studio, Collective and Contact pages, from the canvas designs.
+2. The contact enquiry form, reusing the application pattern.
+3. Motion: brush draw-on and the shutter page transition (GSAP, after the motion study is approved).
+4. Privacy page, social preview images and analytics. Cloudflare Turnstile goes on both forms before launch.
+5. Hosting: Vercel's Hobby plan is non-commercial only, so use Pro or another host. Check current terms.
