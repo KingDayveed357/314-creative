@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { site } from "@/config/site";
 import { Wordmark } from "@/components/paint/Paint";
 import { MobileMenu } from "./MobileMenu";
+import { NavLinks } from "./NavLinks";
 
 export function SiteHeader() {
   return (
@@ -18,11 +18,7 @@ export function SiteHeader() {
           <Wordmark className="w-full" />
         </Link>
         <nav aria-label="Main" className="hidden items-center gap-8 text-base md:flex">
-          {site.nav.map((item) => (
-            <Link key={item.href} href={item.href} className="hover:underline">
-              {item.label}
-            </Link>
-          ))}
+          <NavLinks />
           <Link href="/contact" className="bg-ink px-5 py-3 font-bold text-white hover:bg-cobalt">
             Start a project
           </Link>

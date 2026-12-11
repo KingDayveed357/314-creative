@@ -3,12 +3,7 @@ import { PaintedNumeral, PaintedText } from "@/components/paint/Paint";
 import { HeroSignboard } from "@/components/home/HeroSignboard";
 import { DriftDiagram } from "@/components/home/DriftDiagram";
 import { PictureSlot } from "@/components/ui/PictureSlot";
-
-const packages = [
-  { name: "Opening", text: "A new business that needs a name to stand behind: identity, a working site and launch content." },
-  { name: "Outgrown", text: "The business has grown; the presence hasn't. We bring every touchpoint up to the company you are now." },
-  { name: "Relaunch", text: "New direction, new market or new audience. Strategy first, then the full system." },
-];
+import { audit, packages, priceLabel } from "@/config/offer";
 
 const steps = [
   { title: "Walk the path", text: "We visit, observe and test every place a customer meets you." },
@@ -85,7 +80,7 @@ export default function HomePage() {
               We walk your customer&apos;s real path across every touchpoint, test your site on a
               mid-range phone, and give you a clear report with priorities and a costed plan.
             </p>
-            <p className="font-bold">From [PRICE]</p>
+            <p className="font-bold">{priceLabel(audit.price)}</p>
             <Link href="/services#audit" className="mt-2 self-start bg-sun px-5 py-3.5 font-bold text-ink">
               Book an audit
             </Link>
@@ -99,8 +94,8 @@ export default function HomePage() {
                   className={`grid gap-2 border-t-2 border-ink py-5 md:grid-cols-[180px_minmax(0,1fr)_auto] md:items-baseline md:gap-5 ${i === packages.length - 1 ? "border-b-2" : ""}`}
                 >
                   <b className="text-2xl [font-stretch:125%]">{p.name}</b>
-                  <span>{p.text}</span>
-                  <span className="whitespace-nowrap">From [PRICE]</span>
+                  <span>{p.short}</span>
+                  <span className="whitespace-nowrap">{priceLabel(p.price)}</span>
                 </li>
               ))}
             </ul>

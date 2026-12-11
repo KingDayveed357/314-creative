@@ -134,3 +134,25 @@ export function Wordmark({ className, tone = "onLight" }: { className?: string; 
     </svg>
   );
 }
+
+/** A painted price-tag sticker, the kind signwriters add to a shop window. Decorative. */
+export function PaintedTag({ text, className }: { text: string; className?: string }) {
+  const width = Math.ceil(text.length * 11) + 40;
+  return (
+    <svg viewBox={`0 0 ${width} 60`} className={className} aria-hidden="true">
+      <g filter="url(#paint)">
+        <rect x={4} y={8} width={width - 10} height={44} rx={4} fill="var(--color-sun)" />
+        <text
+          x={18}
+          y={38}
+          fontSize={20}
+          fontWeight={800}
+          fill="var(--color-ink)"
+          style={{ fontFamily: "var(--font-archivo)" }}
+        >
+          {text}
+        </text>
+      </g>
+    </svg>
+  );
+}
