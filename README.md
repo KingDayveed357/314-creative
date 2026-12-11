@@ -23,7 +23,8 @@ src/
       page.tsx                 homepage (built from the approved canvas design)
       services/                Services and the Daylight Audit
       contact/                 enquiry form, server action and the "Received" confirmation
-      work, studio, collective, privacy
+      work/                    Work index and the case study template (work/[slug])
+      studio, collective, privacy
                                placeholders: designed on the canvas, not built yet
     (campaign)/                no site header/footer, so campaign pages can be shared alone
       founding-partners/
@@ -38,6 +39,7 @@ src/
     ui/PictureSlot.tsx         placeholder for real photography
   config/site.ts               studio facts: WhatsApp, dates, reply time, nav. Empty values are hidden, never invented
   config/offer.ts              audit, packages, prices, working terms, budget ranges
+  content/work/                case studies as typed data, one file each (see "Adding a case study")
   lib/forms.ts                 sends forms to the Google Apps Script; contact and date helpers
 ```
 
@@ -51,13 +53,20 @@ src/
 - **Photos.** `PictureSlot` marks where real photos go. Never use stock or generated images of "our team" or "our work".
 - **Motion.** Durations and easing live in `globals.css`. Respect `prefers-reduced-motion`. GSAP and 3D come in only where the approved design needs them.
 
+## Adding a case study
+
+1. Copy `src/content/work/painting-our-own-name.ts`, fill it in, and add it to the list in `src/content/work/index.ts`.
+2. Put photos in `public/work/<slug>/` and set each picture's `src` and `alt`.
+3. Keep `status: "draft"` while writing. Drafts show while developing (`npm run dev`), never on the live site, with a yellow bar listing what's still missing.
+4. Set `status: "published"` when it's done. The build fails if a published entry still has [PLACEHOLDERS], photos to take, results on self-initiated work, or results the client hasn't approved.
+
 ## Forms: applications and enquiries
 
 Both forms (Founding Partners and Contact) post to server actions, which validate and forward to one Google Apps Script. It stores applications and enquiries in separate tabs. The script saves each application to a private Google Sheet and sends emails to the team and the applicant. Set it up with `../founding-partners/apps-script/SETUP.md`, then put the web app URL in `APPLICATIONS_ENDPOINT`. If the endpoint is missing or down, applicants are offered WhatsApp instead, so nothing is lost silently.
 
 ## Still to build (in order)
 
-1. Work, case study template, Studio and Collective pages, from the canvas designs.
+1. Studio and Collective pages, from the canvas designs.
 2. Budget ranges on the enquiry form, once prices are set (`budgetRanges` in config/offer.ts).
 3. Motion: brush draw-on and the shutter page transition (GSAP, after the motion study is approved).
 4. Privacy page, social preview images and analytics. Cloudflare Turnstile goes on both forms before launch.

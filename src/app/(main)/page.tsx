@@ -3,6 +3,10 @@ import { PaintedNumeral, PaintedText } from "@/components/paint/Paint";
 import { HeroSignboard } from "@/components/home/HeroSignboard";
 import { DriftDiagram } from "@/components/home/DriftDiagram";
 import { PictureSlot } from "@/components/ui/PictureSlot";
+import { Photo } from "@/components/ui/Photo";
+import { LabelMark } from "@/components/work/LabelMark";
+import { caseStudies } from "@/content/work";
+import { labelNames } from "@/content/work/types";
 import { audit, packages, priceLabel } from "@/config/offer";
 
 const steps = [
@@ -19,6 +23,7 @@ const people = [
 ];
 
 export default function HomePage() {
+  const featured = caseStudies[0];
   return (
     <>
       {/* Hero */}
@@ -129,13 +134,26 @@ export default function HomePage() {
           </p>
         </div>
         <div className="mt-10 grid gap-8 md:grid-cols-12">
-          <figure className="md:col-span-8">
-            <PictureSlot label="314 Creative identity: process photo" ratio="16/10" />
-            <figcaption className="mt-3.5 flex flex-wrap items-center gap-3">
-              <span className="bg-ink px-2.5 py-1 text-[13px] text-white">Our own project</span>
-              <b>Painting our own name: the 314 Creative identity</b>
-            </figcaption>
-          </figure>
+          {featured ? (
+            <Link href={`/work/${featured.slug}`} className="group block md:col-span-8">
+              <Photo picture={featured.cover} ratio="16/10" sizes="(min-width: 768px) 60vw, 100vw" />
+              <span className="mt-3.5 flex flex-wrap items-center gap-3">
+                <span className="flex items-center gap-2 border-2 border-ink px-2.5 py-0.5 text-[13px]">
+                  <LabelMark label={featured.label} />
+                  {labelNames[featured.label]}
+                </span>
+                <b className="group-hover:underline">{featured.title}</b>
+                {featured.status === "draft" && <span className="bg-sun px-2 text-[13px] font-bold">Draft</span>}
+              </span>
+            </Link>
+          ) : (
+            <div className="flex items-center border-2 border-dashed border-ink/40 p-8 md:col-span-8">
+              <p className="max-w-[28em] text-muted">
+                Our first projects are underway. Each appears here once it&apos;s finished and labelled
+                for what it is.
+              </p>
+            </div>
+          )}
           <div className="flex flex-col justify-between gap-6 bg-concrete p-7 md:col-span-4">
             <div>
               <p className="type-display text-2xl">Coming as they ship</p>
