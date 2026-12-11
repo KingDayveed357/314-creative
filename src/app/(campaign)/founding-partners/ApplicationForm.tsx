@@ -1,6 +1,7 @@
 "use client";
 /* eslint-disable react/no-unescaped-entities */
 
+import Link from "next/link";
 import { useActionState, useEffect, useRef, useState } from "react";
 import { apply, type ApplyState, type Field } from "./actions";
 
@@ -135,8 +136,12 @@ export function ApplicationForm({ whatsapp, decisionDate }: { whatsapp: string; 
               <p>
                 We collect only what's in this form. It's stored in a private spreadsheet that only the three
                 founders can open, used only to assess your application and contact you about this programme, and
-                never sold or shared. We keep it for 12 months, then delete it. To see, correct or delete your
-                details at any time, message us on WhatsApp.
+                never sold or shared with anyone else. We keep it for 12 months, then delete it. To see, correct
+                or delete your details at any time, message us on WhatsApp. The full details are in our{" "}
+                <Link href="/privacy" style={{ textDecoration: "underline" }}>
+                  privacy notice
+                </Link>
+                .
               </p>
             </details>
             {!done && (

@@ -26,7 +26,7 @@ src/
       work/                    Work index and the case study template (work/[slug])
       studio/                  founders, beliefs, where we work
       collective/              roles, terms and the collaborator application form
-      privacy                  placeholder: not written yet
+      privacy/                 privacy notice (DRAFT: needs founders' facts and a legal review)
     (campaign)/                no site header/footer, so campaign pages can be shared alone
       founding-partners/
         page.tsx               the programme page (ported from the standalone HTML)
@@ -42,6 +42,7 @@ src/
   config/offer.ts              audit, packages, prices, working terms, budget ranges
   content/team.ts              the three founders: names, roles, bios, portraits (empty → [NAME])
   content/collective.ts        collective roles and terms, each marked confirmed or not
+  content/privacy.ts           facts behind the privacy notice: legal name, address, host, retention
   content/work/                case studies as typed data, one file each (see "Adding a case study")
   lib/forms.ts                 sends forms to the Google Apps Script; contact and date helpers
 ```
@@ -72,5 +73,6 @@ All three forms (Founding Partners, Contact and Collective) post to server actio
 1. Founders' names, bios and portraits in `content/team.ts`; confirm the collective terms in `content/collective.ts`.
 2. Budget ranges on the enquiry form, once prices are set (`budgetRanges` in config/offer.ts).
 3. Motion: brush draw-on and the shutter page transition (GSAP, after the motion study is approved).
-4. Privacy page, social preview images and analytics. Cloudflare Turnstile goes on both forms before launch.
-5. Hosting: Vercel's Hobby plan is non-commercial only, so use Pro or another host. Check current terms.
+4. Privacy notice: fill in `content/privacy.ts`, then have it reviewed against the NDPA 2023 and GAID 2025. Update it before adding analytics.
+5. Social preview images and cookieless analytics. Cloudflare Turnstile goes on all three forms before launch.
+6. Hosting: Vercel's Hobby plan is non-commercial only, so use Pro or another host. Check current terms.
