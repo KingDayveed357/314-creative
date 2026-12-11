@@ -24,12 +24,11 @@ const noop = () => () => {};
 
 /**
  * Hero visual. Everyone gets the SVG poster first (fast, and what phones, data saver and reduced
- * motion keep). Capable desktops then load the 3D daylight test and fade it in over the poster.
+ * motion keep). Capable desktops then load the 3D signboard and fade it in over the poster.
  */
 export function HeroVisual() {
   const capable = useSyncExternalStore(noop, canRun3D, () => false);
   const [ready, setReady] = useState(false);
-  const [time, setTime] = useState("07:00");
   const [onScreen, setOnScreen] = useState(true);
   const box = useRef<HTMLDivElement>(null);
 
@@ -49,11 +48,7 @@ export function HeroVisual() {
         <div
           className={`absolute inset-0 transition-opacity duration-700 ${ready ? "opacity-100" : "opacity-0"}`}
         >
-          <HeroSign3D active={onScreen} onReady={() => setReady(true)} onTime={setTime} />
-          <p className="absolute bottom-3 left-3 flex items-center gap-2 bg-white/90 px-2.5 py-1 text-[13px] font-bold">
-            <span className="inline-block size-2 rounded-full bg-sun" aria-hidden="true" />
-            Daylight test <span className="tabular-nums">{time}</span>
-          </p>
+          <HeroSign3D active={onScreen} onReady={() => setReady(true)} />
         </div>
       )}
     </div>

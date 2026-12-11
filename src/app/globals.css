@@ -273,3 +273,24 @@
     opacity: 1;
   }
 }
+
+/* Footer signature: the shade arrives after the lettering is painted on (translate),
+   then follows the light (transform), each with its own timing */
+.footer-signature {
+  padding-bottom: 2.4vw;
+}
+.footer-signature .sig-shade {
+  translate: 14px 12px;
+  transform: translate(calc(var(--sx, 0) * 6px), calc(var(--sy, 0) * 4px));
+  transition: transform 500ms var(--ease-out);
+}
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .footer-signature:not([data-in]) .sig-shade {
+    translate: 0 0;
+  }
+  .footer-signature .sig-shade {
+    transition:
+      translate 900ms var(--ease-out) 1000ms,
+      transform 500ms var(--ease-out);
+  }
+}

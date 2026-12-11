@@ -6,40 +6,31 @@ import { useRef } from "react";
 import * as THREE from "three";
 
 /**
- * The daylight test, in 3D. A cobalt signboard on a concrete wall while the sun crosses the sky
- * from 07:00 to 18:00: warm and low in the morning, white at noon, orange by evening. The sign
- * has to hold up in every light, which is the studio's promise.
+ * A cobalt signboard on a concrete wall in steady daylight. The sun drifts slowly back and forth
+ * across late morning to early afternoon, so the shadow on the wall moves but the sign itself
+ * never dims, jumps or changes colour.
  *
  * STAND-IN for the planned film of the real hand-painted board (SIGN_PAINTER_BRIEF.md).
  * Loaded only on large screens with WebGL and motion allowed; the SVG poster is the fallback.
  */
 
-const CYCLE = 18; // seconds for one day
-const morning = new THREE.Color("#ffb06a");
-const noon = new THREE.Color("#fff7ea");
+const DRIFT_SPEED = 0.22; // radians of phase per second: one full swing takes about 28 s
+const DRIFT_ARC = 0.42; // how far the sun swings either side of noon, in radians
 
-function Sun({ onTime }: { onTime: (label: string) => void }) {
+function Sun() {
   const light = useRef<THREE.DirectionalLight>(null);
-  const last = useRef("");
   useFrame(({ clock }) => {
     const l = light.current;
     if (!l) return;
-    const p = (clock.elapsedTime % CYCLE) / CYCLE; // 0 = 07:00, 1 = 18:00
-    const angle = Math.PI * (0.08 + p * 0.84);
-    l.position.set(-Math.cos(angle) * 7, Math.sin(angle) * 5.5 + 0.5, 4.5);
-    const height = Math.sin(angle);
-    l.color.copy(morning).lerp(noon, Math.min(1, height * 1.15));
-    l.intensity = 1.1 + height * 1.7;
-    const minutes = Math.round((7 * 60 + p * 11 * 60) / 10) * 10;
-    const label = `${String(Math.floor(minutes / 60)).padStart(2, "0")}:${String(minutes % 60).padStart(2, "0")}`;
-    if (label !== last.current) {
-      last.current = label;
-      onTime(label);
-    }
+    // Smooth, continuous ping-pong: no reset, so no jump in light or shadow.
+    const angle = Math.PI / 2 + Math.sin(clock.elapsedTime * DRIFT_SPEED) * DRIFT_ARC;
+    l.position.set(Math.cos(angle) * 7, Math.sin(angle) * 5 + 1.2, 5);
   });
   return (
     <directionalLight
       ref={light}
+      color="#fff3df"
+      intensity={2.2}
       castShadow
       shadow-mapSize={[1024, 1024]}
       shadow-camera-left={-6}
@@ -57,8 +48,8 @@ function Sign() {
     const g = group.current;
     if (!g) return;
     const t = clock.elapsedTime;
-    g.rotation.y = THREE.MathUtils.lerp(g.rotation.y, pointer.x * 0.28 + Math.sin(t * 0.5) * 0.05, 0.05);
-    g.rotation.x = THREE.MathUtils.lerp(g.rotation.x, -pointer.y * 0.1, 0.05);
+    g.rotation.y = THREE.MathUtils.lerp(g.rotation.y, pointer.x * 0.16 + Math.sin(t * 0.4) * 0.035, 0.04);
+    g.rotation.x = THREE.MathUtils.lerp(g.rotation.x, -pointer.y * 0.06, 0.04);
   });
   return (
     <group ref={group} position={[0, 0.15, 0]}>
@@ -87,18 +78,11 @@ function Sign() {
   );
 }
 
-export default function HeroSign3D({
-  active,
-  onReady,
-  onTime,
-}: {
-  active: boolean;
-  onReady: () => void;
-  onTime: (label: string) => void;
-}) {
+export default function HeroSign3D({ active, onReady }: { active: boolean; onReady: () => void }) {
   return (
     <Canvas
       shadows
+      flat
       frameloop={active ? "always" : "never"}
       dpr={[1, 1.75]}
       camera={{ position: [0, 0.05, 10.4], fov: 34 }}
@@ -109,8 +93,8 @@ export default function HeroSign3D({
       }}
       aria-hidden="true"
     >
-      <hemisphereLight args={["#ffffff", "#d7dade", 1.1]} />
-      <Sun onTime={onTime} />
+      <hemisphereLight args={["#ffffff", "#d7dade", 0.9]} />
+      <Sun />
       <Sign />
       {/* Concrete wall */}
       <mesh position={[0, 0, -0.8]} receiveShadow>
