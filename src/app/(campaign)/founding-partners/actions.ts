@@ -1,5 +1,7 @@
 "use server";
 
+import { forwardToStore } from "@/lib/forms";
+
 /**
  * Founding partner application. Validates on the server, then forwards to the Google Apps
  * Script web app (APPLICATIONS_ENDPOINT), which stores it in the private Sheet and sends the
@@ -66,18 +68,9 @@ export async function apply(_prev: ApplyState, form: FormData): Promise<ApplySta
   if (form.get("consent") !== "on") errors.consent = "Please tick this so we can store your application.";
   if (Object.keys(errors).length) return { status: "invalid", errors, values };
 
-  const endpoint = process.env.APPLICATIONS_ENDPOINT;
-  if (!endpoint) return { status: "unavailable", values };
-
   try {
-    const res = await fetch(endpoint, {
-      method: "POST",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({ ...values, consent: true, website: "" }),
-      cache: "no-store",
-      signal: AbortSignal.timeout(15000),
-    });
-    const out = (await res.json()) as { ok: boolean; ref?: string; error?: string };
+    const out = await forwardToStore("application", { ...values, consent: true });
+    if (!out) return { status: "unavailable", values };
     if (!out.ok && out.error === "duplicate") return { status: "duplicate" };
     if (!out.ok || !out.ref) throw new Error(out.error ?? "store failed");
     return { status: "ok", ref: out.ref, firstName: values.name.split(" ")[0], emailed: Boolean(values.email) };

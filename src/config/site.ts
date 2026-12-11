@@ -11,6 +11,11 @@ export const site = {
   /** International format without +, e.g. "2348030000000". Empty until supplied. */
   whatsapp: process.env.NEXT_PUBLIC_WHATSAPP ?? "",
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "",
+  /**
+   * Promised reply time for enquiries, in working days. PROPOSAL from the design phase:
+   * confirm the founders can keep it before launch.
+   */
+  replyWorkingDays: 2,
   nav: [
     { href: "/work", label: "Work" },
     { href: "/services", label: "Services" },

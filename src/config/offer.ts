@@ -75,3 +75,9 @@ export const workingTerms = [
 
 export const priceLabel = (price: string) => `From ${price || "[PRICE]"}`;
 export const weeksLabel = (weeks: string) => `${weeks || "[WEEKS]"} weeks`;
+
+/**
+ * Budget ranges offered on the enquiry form. Empty until the founders set prices; while
+ * empty, the form leaves the budget question out rather than showing made-up ranges.
+ */
+export const budgetRanges: string[] = [];
