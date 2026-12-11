@@ -1,6 +1,7 @@
 "use server";
 
 import { forwardToStore } from "@/lib/forms";
+import { checkHuman, humanCheckError } from "@/lib/human";
 
 /**
  * Founding partner application. Validates on the server, then forwards to the Google Apps
@@ -10,7 +11,7 @@ import { forwardToStore } from "@/lib/forms";
 
 export type ApplyState =
   | { status: "idle" }
-  | { status: "invalid"; errors: Partial<Record<Field, string>>; values: Partial<Record<Field, string>> }
+  | { status: "invalid"; errors: Partial<Record<Field | "human", string>>; values: Partial<Record<Field, string>> }
   | { status: "ok"; ref: string; firstName: string; emailed: boolean }
   | { status: "duplicate" }
   | { status: "unavailable"; values: Partial<Record<Field, string>> };
@@ -67,6 +68,10 @@ export async function apply(_prev: ApplyState, form: FormData): Promise<ApplySta
   if (!values.challenge) errors.challenge = "Tell us briefly what's holding the business back.";
   if (form.get("consent") !== "on") errors.consent = "Please tick this so we can store your application.";
   if (Object.keys(errors).length) return { status: "invalid", errors, values };
+
+  const human = await checkHuman(form);
+  if (human === "failed") return { status: "invalid", errors: { human: humanCheckError }, values };
+  if (human === "unreachable") return { status: "unavailable", values };
 
   try {
     const out = await forwardToStore("application", { ...values, consent: true });

@@ -2,6 +2,7 @@
 /* eslint-disable react/no-unescaped-entities */
 
 import Link from "next/link";
+import { HumanCheck } from "@/components/forms/HumanCheck";
 import { useActionState, useEffect, useRef, useState } from "react";
 import { apply, type ApplyState, type Field } from "./actions";
 
@@ -131,6 +132,7 @@ export function ApplicationForm({ whatsapp, decisionDate }: { whatsapp: string; 
               </label>
               <span className="err" id="e-consent">{errors.consent}</span>
             </div>
+            <HumanCheck className="f full" resetKey={state} error={errors.human} errorClassName="err" />
             <details className="full privacy">
               <summary>How we handle your application</summary>
               <p>

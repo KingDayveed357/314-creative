@@ -68,11 +68,28 @@ src/
 
 All three forms (Founding Partners, Contact and Collective) post to server actions, which validate and forward to one Google Apps Script. It stores each in its own tab. The script saves each application to a private Google Sheet and sends emails to the team and the applicant. Set it up with `../founding-partners/apps-script/SETUP.md`, then put the web app URL in `APPLICATIONS_ENDPOINT`. If the endpoint is missing or down, applicants are offered WhatsApp instead, so nothing is lost silently.
 
+## Spam protection
+
+All three forms use a hidden honeypot field and Cloudflare Turnstile. Turnstile is free and doesn't need the site to be on Cloudflare.
+
+1. Sign in to the Cloudflare dashboard with the studio account, open Turnstile and add a widget. Add the live domain (and `localhost` if you want to test with real keys). Choose "Managed" mode.
+2. Put the site key in `NEXT_PUBLIC_TURNSTILE_SITE_KEY` and the secret key in `TURNSTILE_SECRET_KEY`, in `.env.local` and in the host's environment settings. Never commit the secret.
+3. The widget is invisible unless Cloudflare needs the visitor to tick a box. The server verifies every token, and tokens are single-use, so the widget refreshes after each send.
+4. If Cloudflare can't be reached, the form offers WhatsApp instead, as it does when the Google script is down.
+
+For testing, Cloudflare publishes dummy keys: site key `1x00000000000000000000AA` with secret `1x0000000000000000000000000000000AA` always passes, and secret `2x0000000000000000000000000000000AA` always fails.
+
+If a Content-Security-Policy header is added later, allow `https://challenges.cloudflare.com` in `script-src` and `frame-src`.
+
+## Social previews
+
+`app/opengraph-image.tsx` makes the preview image for the main site; `app/(campaign)/founding-partners/opengraph-image.tsx` makes the campaign's own. Both are 1200×630 PNGs built at deploy time, using the font files in `src/assets/og` (static TTFs from Google Fonts, under the SIL Open Font License). Set `NEXT_PUBLIC_SITE_URL` to the live address so the image links are absolute. After launch, check a link with WhatsApp or a preview debugger; WhatsApp caches previews, so changes can take a while to show.
+
 ## Still to build (in order)
 
 1. Founders' names, bios and portraits in `content/team.ts`; confirm the collective terms in `content/collective.ts`.
 2. Budget ranges on the enquiry form, once prices are set (`budgetRanges` in config/offer.ts).
 3. Motion: brush draw-on and the shutter page transition (GSAP, after the motion study is approved).
 4. Privacy notice: fill in `content/privacy.ts`, then have it reviewed against the NDPA 2023 and GAID 2025. Update it before adding analytics.
-5. Social preview images and cookieless analytics. Cloudflare Turnstile goes on all three forms before launch.
+5. Cookieless analytics (update the privacy notice first). Create the real Turnstile keys before launch.
 6. Hosting: Vercel's Hobby plan is non-commercial only, so use Pro or another host. Check current terms.

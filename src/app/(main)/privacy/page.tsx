@@ -200,7 +200,7 @@ export default function PrivacyPage() {
               that work needs, and only after you&apos;ve agreed to work with us.
             </p>
             <p>
-              We use two services to do this, and they handle your data on our behalf:
+              We use three services to do this, and they handle your data on our behalf:
             </p>
             <ul>
               <li>
@@ -212,6 +212,11 @@ export default function PrivacyPage() {
                 </b>
                 , which runs this website. Like any web host, it keeps short-lived technical logs, such
                 as IP addresses and browser types, to keep the site working and secure.
+              </li>
+              <li>
+                <b>Cloudflare Turnstile</b>, which checks that a form is being sent by a person, not an
+                automated program. It runs only on pages with a form and looks at technical signals such
+                as your IP address and browser, not what you type.
               </li>
             </ul>
             <p>
@@ -267,8 +272,17 @@ export default function PrivacyPage() {
           <Section id="cookies">
             <p>
               This website doesn&apos;t use advertising cookies, tracking pixels or social media
-              trackers, and our fonts are served from our own site, so viewing a page doesn&apos;t send
-              your details to a third party.
+              trackers, and our fonts are served from our own site.
+            </p>
+            <p>
+              The one exception is the security check on our three form pages. To tell people from
+              automated programs, Cloudflare Turnstile receives technical signals from your browser,
+              such as your IP address and browser type, and may set a cookie needed for that check.
+              Cloudflare describes these as strictly necessary, and explains its handling in its{" "}
+              <a href="https://www.cloudflare.com/turnstile-privacy-policy/" className="font-bold underline" rel="noopener">
+                Turnstile privacy addendum
+              </a>
+              .
             </p>
             <p>
               If we add visitor statistics later, we&apos;ll use a service that counts visits without

@@ -3,6 +3,7 @@
 
 import Link from "next/link";
 import type React from "react";
+import { HumanCheck } from "@/components/forms/HumanCheck";
 import { useActionState, useEffect, useRef, useState } from "react";
 import { sendEnquiry, type EnquiryField, type EnquiryState } from "./actions";
 import { needs, situations, timings } from "./options";
@@ -182,6 +183,12 @@ export function EnquiryForm({
         <Err id="e-consent" text={errors.consent} />
       </div>
 
+      <HumanCheck
+        className="sm:col-span-2"
+        resetKey={state}
+        error={errors.human}
+        errorClassName="text-[15px] font-bold text-sign-red"
+      />
       <div className="flex flex-wrap items-center gap-5 sm:col-span-2">
         <button
           type="submit"

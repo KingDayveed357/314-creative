@@ -2,6 +2,7 @@
 /* eslint-disable react/no-unescaped-entities */
 
 import Link from "next/link";
+import { HumanCheck } from "@/components/forms/HumanCheck";
 import { useActionState, useEffect, useRef } from "react";
 import { disciplines } from "@/content/collective";
 import { applyToCollective, type CollectiveField, type CollectiveState } from "./actions";
@@ -128,6 +129,12 @@ export function CollectiveForm({ whatsapp, replyTime }: { whatsapp: string; repl
         </label>
         <Err id="e-consent" text={errors.consent} />
       </div>
+      <HumanCheck
+        className="sm:col-span-2"
+        resetKey={state}
+        error={errors.human}
+        errorClassName="text-[15px] font-bold text-sign-red"
+      />
       <button
         type="submit"
         disabled={pending}

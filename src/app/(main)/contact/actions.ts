@@ -3,6 +3,7 @@
 import { budgetRanges } from "@/config/offer";
 import { site } from "@/config/site";
 import { contactKind, forwardToStore, workingDaysFromNow } from "@/lib/forms";
+import { checkHuman, humanCheckError } from "@/lib/human";
 import { needs, situations, timings } from "./options";
 
 export type EnquiryField = "name" | "business" | "contact" | "situation" | "needs" | "timing" | "budget" | "about" | "consent";
@@ -10,7 +11,7 @@ type Values = Partial<Record<EnquiryField, string>> & { needsList?: string[] };
 
 export type EnquiryState =
   | { status: "idle" }
-  | { status: "invalid"; errors: Partial<Record<EnquiryField, string>>; values: Values }
+  | { status: "invalid"; errors: Partial<Record<EnquiryField | "human", string>>; values: Values }
   | { status: "ok"; reference: string; firstName: string; business: string; contact: string; viaEmail: boolean; replyBy: string }
   | { status: "duplicate"; replyBy: string }
   | { status: "unavailable"; values: Values };
@@ -47,6 +48,10 @@ export async function sendEnquiry(_prev: EnquiryState, form: FormData): Promise<
   if (!values.about) errors.about = "Tell us a little about the business.";
   if (form.get("consent") !== "on") errors.consent = "Please tick this so we can store your enquiry and reply.";
   if (Object.keys(errors).length) return { status: "invalid", errors, values };
+
+  const human = await checkHuman(form);
+  if (human === "failed") return { status: "invalid", errors: { human: humanCheckError }, values };
+  if (human === "unreachable") return { status: "unavailable", values };
 
   try {
     const out = await forwardToStore("enquiry", {
