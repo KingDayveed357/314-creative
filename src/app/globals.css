@@ -106,3 +106,170 @@
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 22'%3E%3Cpath d='M0 22L22 0l22 22z'/%3E%3C/svg%3E") left bottom / 44px 22px repeat-x;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 22'%3E%3Cpath d='M0 22L22 0l22 22z'/%3E%3C/svg%3E") left bottom / 44px 22px repeat-x;
 }
+
+/* ------------------------------------------------------------------ */
+/* Motion: Painted Daylight                                            */
+/* Three ideas, used consistently:                                     */
+/*  1. The shutter: pages open like a shop's roller shutter.           */
+/*  2. Daylight: light falls on the important word, never decoration.  */
+/*  3. The brush: painted elements arrive with a left-to-right stroke. */
+/* Everything is off under prefers-reduced-motion, and content is      */
+/* never hidden from people without JavaScript.                        */
+/* ------------------------------------------------------------------ */
+
+:root {
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-shutter: cubic-bezier(0.76, 0, 0.18, 1);
+}
+
+/* 1. Shutter, played by (main)/template.tsx on every page load */
+.shutter {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(to bottom, transparent 0 26px, rgb(0 0 0 / 0.16) 26px 28px, rgb(255 255 255 / 0.08) 28px 29px),
+    var(--color-cobalt);
+  animation: shutter-up 820ms var(--ease-shutter) 60ms forwards;
+}
+.shutter::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 12px;
+  background: var(--color-sun);
+}
+@keyframes shutter-up {
+  to {
+    transform: translateY(-102%);
+  }
+}
+
+/* 2. Hero headline: words rise out of a mask, then daylight falls on the last one */
+.hero-word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.hero-word > span {
+  display: inline-block;
+  animation: word-rise 900ms var(--ease-out) both;
+  animation-delay: calc(560ms + var(--i, 0) * 70ms);
+}
+@keyframes word-rise {
+  from {
+    transform: translateY(105%);
+  }
+}
+.daylight {
+  position: relative;
+  isolation: isolate;
+}
+.daylight::before {
+  content: "";
+  position: absolute;
+  inset: 0.12em -0.12em 0.02em;
+  z-index: -1;
+  background: var(--color-sun);
+  transform-origin: left;
+  animation: light-fall 900ms var(--ease-out) 1250ms both;
+}
+@keyframes light-fall {
+  from {
+    transform: scaleX(0);
+  }
+}
+.hero-after {
+  animation: fade-rise 800ms var(--ease-out) both;
+  animation-delay: var(--delay, 1000ms);
+}
+@keyframes fade-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+/* 3. Scroll reveals, driven by components/motion/RevealObserver (sets data-in).
+   Only when scripting is on and motion is welcome, so content is never hidden otherwise. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-reveal],
+  [data-stagger] > * {
+    transition:
+      opacity 800ms var(--ease-out),
+      transform 900ms var(--ease-out),
+      clip-path 1000ms var(--ease-out);
+    transition-delay: calc(var(--d, 0) * 90ms);
+  }
+  [data-stagger] > :nth-child(2) { --d: 1; }
+  [data-stagger] > :nth-child(3) { --d: 2; }
+  [data-stagger] > :nth-child(4) { --d: 3; }
+  [data-stagger] > :nth-child(5) { --d: 4; }
+  [data-stagger] > :nth-child(n + 6) { --d: 5; }
+  [data-reveal]:not([data-in]),
+  [data-stagger] > :not([data-in]) {
+    opacity: 0;
+    transform: translateY(28px);
+    /* Failsafe: if the observer never runs, show the content anyway */
+    animation: reveal-failsafe 0s 4s forwards;
+  }
+  [data-reveal="mask"]:not([data-in]) {
+    opacity: 1;
+    transform: none;
+    clip-path: inset(0 0 100% 0);
+  }
+  [data-reveal="mask"][data-in] {
+    clip-path: inset(0 0 -10% 0);
+  }
+  /* The brush: painted elements are revealed left to right, like a stroke */
+  [data-reveal="brush"]:not([data-in]) {
+    opacity: 1;
+    transform: none;
+    clip-path: inset(-10% 100% -10% 0);
+  }
+  [data-reveal="brush"][data-in] {
+    clip-path: inset(-10% -2% -10% 0);
+    transition-duration: 1200ms;
+  }
+}
+@keyframes reveal-failsafe {
+  to {
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+  }
+}
+
+/* Small interactions */
+.lift {
+  transition:
+    transform var(--dur-ui) var(--ease-out),
+    box-shadow var(--dur-ui) var(--ease-out);
+}
+.lift:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 6px 6px 0 var(--color-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shutter {
+    display: none;
+  }
+  .lift:hover {
+    transform: none;
+  }
+}
+
+/* One system: the step being built is highlighted while the section is pinned */
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .one-system .os-step {
+    opacity: 0.4;
+    transition: opacity 300ms var(--ease-out);
+  }
+  .one-system .os-step.is-active {
+    opacity: 1;
+  }
+}

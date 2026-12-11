@@ -1,3 +1,4 @@
+import { RevealObserver } from "@/components/motion/RevealObserver";
 import { PaintDefs } from "@/components/paint/Paint";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
@@ -15,6 +16,7 @@ export default function MainLayout({ children }: LayoutProps<"/">) {
       </div>
       <main id="main">{children}</main>
       <SiteFooter />
+      <RevealObserver />
     </>
   );
 }

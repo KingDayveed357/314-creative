@@ -1,8 +1,11 @@
+import { showDrafts } from "@/lib/draft";
 import type { Picture } from "./work/types";
 
 /**
  * The three founders. Names, bios and photos are empty until the founders supply them;
- * pages show [NAME] and a labelled photo slot meanwhile. Bios should be in their own words.
+ * pages show [NAME] while developing and leave the name out in production.
+ * Without a portrait, the Studio page shows a typographic card instead of an empty photo slot.
+ * Bios should be in their own words.
  */
 export type Founder = {
   name: string;
@@ -44,4 +47,5 @@ export const founders: Founder[] = [
 ];
 
 export const teamNamed = founders.every((f) => f.name);
-export const displayName = (f: Founder) => f.name || "[NAME]";
+/** The name, "[NAME]" while developing, or null in production (the line is left out). */
+export const displayName = (f: Founder) => f.name || (showDrafts ? "[NAME]" : null);

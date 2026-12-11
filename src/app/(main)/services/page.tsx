@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PaintedTag, PaintedText } from "@/components/paint/Paint";
 import { whatsappLink } from "@/config/site";
-import { audit, packages, priceLabel, weeksLabel, workingTerms } from "@/config/offer";
+import { audit, packageTerms, packages, workingTerms } from "@/config/offer";
+import { orPlaceholder } from "@/lib/draft";
 
 export const metadata: Metadata = {
   title: "Services and the Daylight Audit",
@@ -83,7 +84,7 @@ export default function ServicesPage() {
             key={p.name}
             className={`grid gap-4 border-t-2 border-ink pt-6 md:grid-cols-12 md:gap-8 md:pt-7 ${i ? "mt-10" : ""} ${i === practices.length - 1 ? "border-b-2 pb-7" : ""}`}
           >
-            <h2 className="type-display text-[30px] md:col-span-3 md:text-4xl">{p.name}</h2>
+            <h2 data-reveal="mask" className="type-display text-[30px] md:col-span-3 md:text-4xl">{p.name}</h2>
             <p className="md:col-span-5">{p.text}</p>
             <ul className="text-[16px] leading-[1.7] text-muted md:col-span-4">
               {p.items.map((item) => (
@@ -111,7 +112,7 @@ export default function ServicesPage() {
               plain language, where your business is losing trust or sales.
             </p>
             <p className="mt-6 text-2xl font-extrabold [font-stretch:125%]">
-              {audit.price || "[PRICE]"} · {audit.duration}
+              {[orPlaceholder(audit.price, "PRICE"), audit.duration].filter(Boolean).join(" · ")}
             </p>
             <p className="mt-1.5 text-[16px] text-white/85">{audit.creditTerm.text}</p>
             <Link
@@ -146,17 +147,17 @@ export default function ServicesPage() {
       {/* Packages */}
       <section className="wrap py-16 md:py-24" aria-labelledby="packages-h">
         <div className="grid items-end gap-6 md:grid-cols-12 md:gap-8">
-          <h2 id="packages-h" className="type-display text-[30px] md:col-span-7 md:text-[clamp(36px,4.2vw,60px)]">
+          <h2 id="packages-h" data-reveal="mask" className="type-display text-[30px] md:col-span-7 md:text-[clamp(36px,4.2vw,60px)]">
             Or start from your situation.
           </h2>
           <p className="text-muted md:col-span-5">
-            Fixed scope and a clear starting price. Every package includes all three practices,
+            Fixed scope, priced before we start. Every package includes all three practices,
             sized to the moment.
           </p>
         </div>
-        <div className="mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
+        <div data-stagger="" className="mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
           {packages.map((p) => (
-            <article key={p.name} className="relative flex flex-col gap-3.5 border-2 border-ink p-6 md:p-7">
+            <article key={p.name} className="lift relative flex flex-col gap-3.5 border-2 border-ink bg-white p-6 md:p-7">
               {p.auditIncluded && (
                 <PaintedTag text="Audit included" className="absolute -top-6 right-4 w-[150px]" />
               )}
@@ -168,7 +169,7 @@ export default function ServicesPage() {
                 ))}
               </ul>
               <p className="mt-auto border-t-2 border-ink pt-3.5 font-bold">
-                {priceLabel(p.price)} · {weeksLabel(p.weeks)}
+                {packageTerms(p.price, p.weeks)}
               </p>
             </article>
           ))}
@@ -189,7 +190,7 @@ export default function ServicesPage() {
       {/* Working terms */}
       <section className="bg-concrete py-16 md:py-24" aria-labelledby="terms-h">
         <div className="wrap">
-          <h2 id="terms-h" className="type-display text-[30px] md:text-[clamp(36px,4.2vw,60px)]">
+          <h2 id="terms-h" data-reveal="mask" className="type-display text-[30px] md:text-[clamp(36px,4.2vw,60px)]">
             What working with us looks like
           </h2>
           <dl className="mt-10 grid gap-x-8 gap-y-7 text-[16px] sm:grid-cols-2">
@@ -205,7 +206,7 @@ export default function ServicesPage() {
 
       {/* FAQ */}
       <section className="wrap grid gap-8 py-16 md:grid-cols-12 md:py-24" aria-labelledby="faq-h">
-        <h2 id="faq-h" className="type-display text-[30px] md:col-span-4 md:text-[44px]">
+        <h2 id="faq-h" data-reveal="mask" className="type-display text-[30px] md:col-span-4 md:text-[44px]">
           Questions
         </h2>
         <div className="md:col-span-8">

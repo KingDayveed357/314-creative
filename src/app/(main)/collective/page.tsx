@@ -38,10 +38,10 @@ export default function CollectivePage() {
       </section>
 
       <section className="wrap grid gap-8 pt-16 pb-14 md:grid-cols-12 md:pt-22 md:pb-18" aria-labelledby="roles-h">
-        <h2 id="roles-h" className="type-display text-[32px] md:col-span-4 md:text-[40px]">
+        <h2 id="roles-h" data-reveal="mask" className="type-display text-[32px] md:col-span-4 md:text-[40px]">
           Roles we&apos;re looking for
         </h2>
-        <ul className="grid gap-x-8 text-[17px] sm:grid-cols-2 md:col-span-8">
+        <ul data-stagger="" className="grid gap-x-8 text-[17px] sm:grid-cols-2 md:col-span-8">
           {roles.list.map((r) => (
             <li key={r.name} className="border-t-2 border-ink py-4">
               <b>{r.name}</b>
@@ -53,7 +53,7 @@ export default function CollectivePage() {
 
       <section className="bg-concrete py-16 md:py-22" aria-labelledby="terms-h">
         <div className="wrap grid gap-8 md:grid-cols-12">
-          <h2 id="terms-h" className="type-display text-[32px] md:col-span-4 md:text-[40px]">
+          <h2 id="terms-h" data-reveal="mask" className="type-display text-[32px] md:col-span-4 md:text-[40px]">
             The terms, plainly
           </h2>
           <dl className="grid gap-x-8 gap-y-7 text-[16px] sm:grid-cols-2 md:col-span-8">
@@ -71,7 +71,7 @@ export default function CollectivePage() {
 
       <section className="wrap grid gap-10 pt-16 pb-18 md:grid-cols-12 md:gap-8 md:pt-22 md:pb-24" aria-labelledby="apply-h">
         <div className="md:col-span-5">
-          <h2 id="apply-h" className="type-display text-[32px] md:text-[40px]">
+          <h2 id="apply-h" data-reveal="mask" className="type-display text-[32px] md:text-[40px]">
             Apply
           </h2>
           <p className="mt-4.5 text-muted">

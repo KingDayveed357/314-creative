@@ -41,7 +41,7 @@ export default function WorkPage() {
 
       <section className="bg-ink py-14 text-white md:py-16" aria-labelledby="labels-h">
         <div className="wrap grid gap-8 md:grid-cols-12">
-          <h2 id="labels-h" className="type-display text-[28px] md:col-span-4 md:text-[32px]">
+          <h2 id="labels-h" data-reveal="mask" className="type-display text-[28px] md:col-span-4 md:text-[32px]">
             How we label work
           </h2>
           <dl className="grid gap-7 text-[15px] sm:grid-cols-3 md:col-span-8">

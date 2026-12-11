@@ -109,6 +109,32 @@
 .fp .steps{grid-template-columns:minmax(0,1fr)}
 .fp .form{grid-template-columns:minmax(0,1fr)}
 .fp .scene{aspect-ratio:900/440}}
+/* Hero: four hanging place tags fill the top of the right column */
+.fp .side{display:flex;flex-direction:column;justify-content:space-between;gap:clamp(28px,4vw,48px);align-self:stretch}
+.fp .places{position:relative;padding-top:4px}
+.fp .tags{list-style:none;margin:0;padding:14px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.2vw,14px);position:relative}
+.fp .tags::before{content:"";position:absolute;left:-10px;right:-10px;top:0;height:4px;border-radius:2px;background:rgba(255,255,255,.85)}
+.fp .tags li{position:relative;margin-top:14px;background:#fff;color:var(--plum);border-radius:12px;padding:22px 6px 12px;text-align:center;box-shadow:0 10px 0 -2px var(--hib-deep,#a8103f);transform-origin:50% -14px;animation:fp-drop .9s cubic-bezier(.2,1.5,.4,1) both,fp-sway 4.5s ease-in-out infinite alternate;animation-delay:calc(var(--i)*110ms + .25s),calc(var(--i)*-1.3s)}
+.fp .tags li::before{content:"";position:absolute;top:-28px;left:50%;width:2px;height:28px;background:rgba(255,255,255,.85);translate:-50% 0}
+.fp .tags li::after{content:"";position:absolute;top:8px;left:50%;width:9px;height:9px;border-radius:50%;background:var(--hib);translate:-50% 0}
+.fp .tags .no{display:block;font:900 clamp(30px,3.6vw,50px)/1 var(--font-big-shoulders),sans-serif}
+.fp .tags .st{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
+.fp .tags .st::before{content:"";width:8px;height:8px;border-radius:50%;background:#1fa855;animation:fp-blink 2.4s ease-in-out infinite}
+.fp .places-h{margin-top:14px;font-weight:700;font-size:15px;color:#ffd9e4;text-transform:uppercase;letter-spacing:.06em}
+@keyframes fp-drop{from{opacity:0;transform:translateY(-36px) rotate(-14deg)}to{opacity:1;transform:none}}
+@keyframes fp-sway{from{rotate:-1.6deg}to{rotate:1.6deg}}
+@keyframes fp-blink{0%,100%{opacity:1}50%{opacity:.35}}
+/* Hero scene: the old sign peels, then content and website arrive, in that order */
+.fp .scene .pop{transform-box:fill-box;transform-origin:50% 100%;animation:fp-pop .75s cubic-bezier(.2,1.35,.4,1) both}
+.fp .scene .p1{animation-delay:1.5s}
+.fp .scene .p2{animation-delay:1.7s}
+.fp .scene .p3{animation-delay:1.95s}
+.fp .scene .lab{animation:fp-fade .6s ease 2.5s both}
+.fp .scene .pulse{animation:fp-blink 2.2s ease-in-out 3s infinite}
+@keyframes fp-pop{from{opacity:0;transform:translateY(40px) scale(.85)}to{opacity:1;transform:none}}
+@keyframes fp-fade{from{opacity:0}to{opacity:1}}
+.fp .scene-note{margin-top:10px;font-size:13px}
+@media(max-width:760px){.fp .side{gap:28px}.fp .tags li{padding-top:18px}}
 @media(prefers-reduced-motion:reduce){.fp{scroll-behavior:auto}
 .fp #oldsign{display:none}
 .fp, .fp *{transition:none!important;animation:none!important}}

@@ -68,6 +68,20 @@ src/
 
 All three forms (Founding Partners, Contact and Collective) post to server actions, which validate and forward to one Google Apps Script. It stores each in its own tab. The script saves each application to a private Google Sheet and sends emails to the team and the applicant. Set it up with `../founding-partners/apps-script/SETUP.md`, then put the web app URL in `APPLICATIONS_ENDPOINT`. If the endpoint is missing or down, applicants are offered WhatsApp instead, so nothing is lost silently.
 
+## Motion
+
+Three ideas, used consistently (CSS in `app/globals.css`; review in `../SITE_REVIEW.md`):
+
+- **Shutter:** `app/(main)/template.tsx` lifts a cobalt roller shutter on every page load.
+- **Daylight:** the hero headline rises word by word and sunlight falls on "daylight." On large screens with WebGL, `components/home/HeroVisual.tsx` loads a 3D signboard (`HeroSign3D.tsx`, React Three Fiber) over the SVG poster, and pauses it when scrolled away.
+- **Brush:** add `data-reveal` (rise), `data-reveal="mask"` (headings) or `data-reveal="brush"` (painted marks) to an element, or `data-stagger` to a list, and `components/motion/RevealObserver.tsx` reveals it on scroll.
+
+The homepage's "One system" section (`components/home/OneSystem.tsx`) is the only pinned, scroll-scrubbed sequence (GSAP ScrollTrigger, desktop only). Under `prefers-reduced-motion` there is no shutter, no pinning and no 3D, and content is never hidden without JavaScript.
+
+## Missing content and the launch check
+
+Missing prices, names, bios and photos show as `[PLACEHOLDERS]` while developing and are left out of production builds (`lib/draft.ts`). Unconfirmed terms keep their draft bars in production until resolved. Open `/launch-check` in development for the full list of what's still open; it returns 404 in production.
+
 ## Spam protection
 
 All three forms use a hidden honeypot field and Cloudflare Turnstile. Turnstile is free and doesn't need the site to be on Cloudflare.

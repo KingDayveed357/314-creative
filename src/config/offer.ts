@@ -1,3 +1,5 @@
+import { orPlaceholder } from "@/lib/draft";
+
 /**
  * What 314 Creative sells, in one place, so the homepage and Services page never disagree.
  *
@@ -73,8 +75,21 @@ export const workingTerms = [
   { title: "You own the work", text: "Final files, logins and source handed over on full payment.", approved: false },
 ];
 
-export const priceLabel = (price: string) => `From ${price || "[PRICE]"}`;
-export const weeksLabel = (weeks: string) => `${weeks || "[WEEKS]"} weeks`;
+/** "From ₦…" when set; "[PRICE]" while developing; null in production (the line is left out). */
+export function priceLabel(price: string) {
+  const p = orPlaceholder(price, "PRICE");
+  return p && `From ${p}`;
+}
+
+export function weeksLabel(weeks: string) {
+  const w = orPlaceholder(weeks, "WEEKS");
+  return w && `${w} weeks`;
+}
+
+/** Price and duration for a package card, or a neutral line when neither is set. */
+export function packageTerms(price: string, weeks: string) {
+  return [priceLabel(price), weeksLabel(weeks)].filter(Boolean).join(" · ") || "Priced on request";
+}
 
 /**
  * Budget ranges offered on the enquiry form. Empty until the founders set prices; while

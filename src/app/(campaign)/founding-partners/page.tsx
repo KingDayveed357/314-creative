@@ -1,3 +1,4 @@
+import type React from "react";
 /* eslint-disable react/no-unescaped-entities */
 import type { Metadata } from "next";
 import { foundingPartners, site } from "@/config/site";
@@ -43,7 +44,22 @@ export default function FoundingPartnersPage() {
           </nav>
           <div className="top">
             <h1>Four Port Harcourt businesses get a new brand, website and content. Free.</h1>
-            <div>
+            <div className="side">
+              <div className="places">
+                <p className="sr-only">{foundingPartners.places} places, all open for applications.</p>
+                <ol className="tags" aria-hidden="true">
+                  {Array.from({ length: foundingPartners.places }, (_, i) => (
+                    <li key={i} style={{ "--i": i } as React.CSSProperties}>
+                      <span className="no">0{i + 1}</span>
+                      <span className="st">Open</span>
+                    </li>
+                  ))}
+                </ol>
+                <p className="places-h" aria-hidden="true">
+                  {foundingPartners.places} places · selection open
+                </p>
+              </div>
+              <div>
               <p className="lede">We're a new studio of three: a brand designer, a developer and a content creator. We're choosing our first four founding partners and doing a Founding Starter package at no cost, in exchange for your time, honest feedback and permission to show the results.</p>
               {foundingPartners.closingDate && (
                 <p className="lede" style={{ marginTop: "12px", fontWeight: 700 }}>Applications close {foundingPartners.closingDate}.</p>
@@ -51,6 +67,7 @@ export default function FoundingPartnersPage() {
               <div className="ctas">
                 <a className="btn sun" href="#apply">Apply for a spot</a>
                 <a className="btn ghost" href="#included">See what's included</a>
+              </div>
               </div>
             </div>
           </div>
@@ -97,20 +114,20 @@ export default function FoundingPartnersPage() {
               <circle cx="744" cy="336" r="5" fill="#ffb627"/>
               <rect x="660" y="262" width="60" height="14" rx="7" fill="#c8174f"/><text x="690" y="273" textAnchor="middle" fontSize="10" fontWeight="700" fill="#fff" fontFamily="sans-serif">OPEN</text>
               {/* posts: content */}
-              <g transform="translate(168 200) rotate(-8)">
+              <g className="pop p1"><g transform="translate(168 200) rotate(-8)">
                 <rect x="6" y="8" width="118" height="118" rx="10" fill="#8e0d36"/>
                 <rect width="118" height="118" rx="10" fill="#ffffff"/>
                 <circle cx="59" cy="52" r="30" fill="#e0742a"/><circle cx="59" cy="52" r="18" fill="#ffb627"/>
                 <rect x="16" y="94" width="70" height="9" rx="4" fill="#2a0f1c"/>
-              </g>
-              <g transform="translate(206 268) rotate(5)">
+              </g></g>
+              <g className="pop p2"><g transform="translate(206 268) rotate(5)">
                 <rect x="6" y="8" width="118" height="118" rx="10" fill="#8e0d36"/>
                 <rect width="118" height="118" rx="10" fill="#0e5e63"/>
                 <text x="16" y="56" fontFamily="Big Shoulders Display,sans-serif" fontWeight="900" fontSize="30" fill="#ffffff" textLength="86" lengthAdjust="spacingAndGlyphs">New menu</text>
                 <rect x="16" y="72" width="54" height="9" rx="4" fill="#ffb627"/>
-              </g>
+              </g></g>
               {/* phone: website */}
-              <g transform="translate(866 150)">
+              <g className="pop p3"><g transform="translate(866 150)">
                 <ellipse cx="86" cy="258" rx="92" ry="9" fill="#8e0d36"/>
                 <rect width="172" height="252" rx="26" fill="#2a0f1c"/>
                 <rect x="10" y="12" width="152" height="228" rx="18" fill="url(#scr)"/>
@@ -122,9 +139,9 @@ export default function FoundingPartnersPage() {
                 <rect x="22" y="144" width="100" height="9" rx="4" fill="#2a0f1c"/>
                 <rect x="22" y="160" width="128" height="7" rx="3" fill="#cdb6c0"/>
                 <rect x="22" y="173" width="110" height="7" rx="3" fill="#cdb6c0"/>
-                <rect x="22" y="194" width="128" height="32" rx="16" fill="#1fa855"/>
+                <rect className="pulse" x="22" y="194" width="128" height="32" rx="16" fill="#1fa855"/>
                 <rect x="44" y="206" width="84" height="8" rx="4" fill="#ffffff"/>
-              </g>
+              </g></g>
               {/* labels */}
               <text className="lab" x="808" y="64">Brand</text>
               <path d="M806 72 h-14" stroke="#fff" strokeWidth="2"/>
@@ -132,6 +149,7 @@ export default function FoundingPartnersPage() {
               <text className="lab" x="180" y="176">Content</text>
             </svg>
           </div>
+          <p className="note scene-note">Illustration. Ibi&apos;s Kitchen is a made-up business, not a client.</p>
         </div>
         <div className="cut zig back to-sun" aria-hidden="true"></div><div className="cut zig to-bg" aria-hidden="true"></div>
       </header>

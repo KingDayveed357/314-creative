@@ -21,7 +21,7 @@ function Aside() {
         say so and suggest who might be.
       </p>
       <div className="bg-cobalt p-7 text-white">
-        <h2 className="type-display text-[22px]">What happens next</h2>
+        <h2 data-reveal="mask" className="type-display text-[22px]">What happens next</h2>
         <ol className="mt-4 grid list-decimal gap-2 pl-5.5 text-[16px]">
           <li>We reply within {site.replyWorkingDays} working days.</li>
           <li>A 30-minute call, or a visit if you&apos;re in Port Harcourt.</li>
