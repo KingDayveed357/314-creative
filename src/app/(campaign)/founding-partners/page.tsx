@@ -1,6 +1,7 @@
 /* eslint-disable react/no-unescaped-entities */
 import type { Metadata } from "next";
 import { foundingPartners, site } from "@/config/site";
+import { founders, teamNamed } from "@/content/team";
 import { ApplicationForm } from "./ApplicationForm";
 import "./founding-partners.css";
 
@@ -20,7 +21,7 @@ export default function FoundingPartnersPage() {
     !foundingPartners.closingDate && "the closing date",
     !foundingPartners.decisionDate && "the decision date",
     !process.env.APPLICATIONS_ENDPOINT && "the application connection",
-    !foundingPartners.teamNamesOnPage && "the team's names",
+    !teamNamed && "the team's names",
   ].filter(Boolean) as string[];
 
   return (
@@ -206,15 +207,15 @@ export default function FoundingPartnersPage() {
           <div className="people">
             <div className="person">
               <svg viewBox="0 0 72 72" aria-hidden="true"><rect width="72" height="72" rx="18" fill="#c8174f"/><circle cx="36" cy="36" r="18" fill="none" stroke="#fff" strokeWidth="5"/><rect x="33" y="14" width="6" height="44" fill="#ffb627"/></svg>
-              <div><b>Brand designer and strategist</b><span>Builds identities: logos, colour, type and the rules that keep a brand consistent.</span></div>
+              <div><b>{founders[0].name ? `${founders[0].name}, ` : ""}{founders[0].campaignRole}</b><span>Builds identities: logos, colour, type and the rules that keep a brand consistent.</span></div>
             </div>
             <div className="person">
               <svg viewBox="0 0 72 72" aria-hidden="true"><rect width="72" height="72" rx="18" fill="#0e5e63"/><rect x="22" y="12" width="28" height="48" rx="6" fill="none" stroke="#fff" strokeWidth="5"/><rect x="29" y="48" width="14" height="5" rx="2" fill="#ffb627"/></svg>
-              <div><b>Engineer and developer</b><span>Builds web and mobile apps for startups, brands and businesses.</span></div>
+              <div><b>{founders[1].name ? `${founders[1].name}, ` : ""}{founders[1].campaignRole}</b><span>Builds web and mobile apps for startups, brands and businesses.</span></div>
             </div>
             <div className="person">
               <svg viewBox="0 0 72 72" aria-hidden="true"><rect width="72" height="72" rx="18" fill="#ffb627"/><rect x="14" y="22" width="34" height="28" rx="6" fill="#2a0f1c"/><path d="M48 31 l12 -7 v24 l-12 -7z" fill="#2a0f1c"/></svg>
-              <div><b>Content creator</b><span>Plans, shoots and edits social content that people actually stop for.</span></div>
+              <div><b>{founders[2].name ? `${founders[2].name}, ` : ""}{founders[2].campaignRole}</b><span>Plans, shoots and edits social content that people actually stop for.</span></div>
             </div>
           </div>
         </div>

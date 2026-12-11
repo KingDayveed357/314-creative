@@ -4,7 +4,7 @@
  * Returns null when the endpoint isn't configured, so callers can offer WhatsApp instead.
  */
 export async function forwardToStore(
-  kind: "application" | "enquiry",
+  kind: "application" | "enquiry" | "collective",
   payload: Record<string, unknown>,
 ): Promise<{ ok: boolean; ref?: string; error?: string } | null> {
   const endpoint = process.env.APPLICATIONS_ENDPOINT;

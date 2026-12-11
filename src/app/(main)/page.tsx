@@ -2,10 +2,10 @@ import Link from "next/link";
 import { PaintedNumeral, PaintedText } from "@/components/paint/Paint";
 import { HeroSignboard } from "@/components/home/HeroSignboard";
 import { DriftDiagram } from "@/components/home/DriftDiagram";
-import { PictureSlot } from "@/components/ui/PictureSlot";
 import { Photo } from "@/components/ui/Photo";
 import { LabelMark } from "@/components/work/LabelMark";
 import { caseStudies } from "@/content/work";
+import { displayName, founders } from "@/content/team";
 import { labelNames } from "@/content/work/types";
 import { audit, packages, priceLabel } from "@/config/offer";
 
@@ -14,12 +14,6 @@ const steps = [
   { title: "Agree the brief", text: "One page: who it's for, what must change, how we'll measure it." },
   { title: "Make it together", text: "Identity, site and content designed side by side, with your reviews built in." },
   { title: "Launch and measure", text: "Everything goes live together; sixty days later we check the numbers with you." },
-];
-
-const people = [
-  { role: "Brand strategy and identity" },
-  { role: "Engineering, websites and apps" },
-  { role: "Content strategy and production" },
 ];
 
 export default function HomePage() {
@@ -182,11 +176,11 @@ export default function HomePage() {
             </p>
           </div>
           <ul className="-mx-5 mt-10 flex snap-x gap-4 overflow-x-auto px-5 md:mx-0 md:grid md:grid-cols-3 md:gap-8 md:overflow-visible md:px-0">
-            {people.map((p) => (
-              <li key={p.role} className="w-[70%] shrink-0 snap-start md:w-auto">
-                <PictureSlot label="Portrait in daylight" ratio="4/5" tint="bg-concrete-deep" />
-                <b className="mt-3 block text-xl">[NAME]</b>
-                <span className="text-muted">{p.role}</span>
+            {founders.map((f) => (
+              <li key={f.practice} className="w-[70%] shrink-0 snap-start md:w-auto">
+                <Photo picture={f.portrait} ratio="4/5" sizes="(min-width: 768px) 30vw, 70vw" />
+                <b className="mt-3 block text-xl">{displayName(f)}</b>
+                <span className="text-muted">{f.role}</span>
               </li>
             ))}
           </ul>

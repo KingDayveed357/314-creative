@@ -24,8 +24,9 @@ src/
       services/                Services and the Daylight Audit
       contact/                 enquiry form, server action and the "Received" confirmation
       work/                    Work index and the case study template (work/[slug])
-      studio, collective, privacy
-                               placeholders: designed on the canvas, not built yet
+      studio/                  founders, beliefs, where we work
+      collective/              roles, terms and the collaborator application form
+      privacy                  placeholder: not written yet
     (campaign)/                no site header/footer, so campaign pages can be shared alone
       founding-partners/
         page.tsx               the programme page (ported from the standalone HTML)
@@ -39,6 +40,8 @@ src/
     ui/PictureSlot.tsx         placeholder for real photography
   config/site.ts               studio facts: WhatsApp, dates, reply time, nav. Empty values are hidden, never invented
   config/offer.ts              audit, packages, prices, working terms, budget ranges
+  content/team.ts              the three founders: names, roles, bios, portraits (empty → [NAME])
+  content/collective.ts        collective roles and terms, each marked confirmed or not
   content/work/                case studies as typed data, one file each (see "Adding a case study")
   lib/forms.ts                 sends forms to the Google Apps Script; contact and date helpers
 ```
@@ -62,11 +65,11 @@ src/
 
 ## Forms: applications and enquiries
 
-Both forms (Founding Partners and Contact) post to server actions, which validate and forward to one Google Apps Script. It stores applications and enquiries in separate tabs. The script saves each application to a private Google Sheet and sends emails to the team and the applicant. Set it up with `../founding-partners/apps-script/SETUP.md`, then put the web app URL in `APPLICATIONS_ENDPOINT`. If the endpoint is missing or down, applicants are offered WhatsApp instead, so nothing is lost silently.
+All three forms (Founding Partners, Contact and Collective) post to server actions, which validate and forward to one Google Apps Script. It stores each in its own tab. The script saves each application to a private Google Sheet and sends emails to the team and the applicant. Set it up with `../founding-partners/apps-script/SETUP.md`, then put the web app URL in `APPLICATIONS_ENDPOINT`. If the endpoint is missing or down, applicants are offered WhatsApp instead, so nothing is lost silently.
 
 ## Still to build (in order)
 
-1. Studio and Collective pages, from the canvas designs.
+1. Founders' names, bios and portraits in `content/team.ts`; confirm the collective terms in `content/collective.ts`.
 2. Budget ranges on the enquiry form, once prices are set (`budgetRanges` in config/offer.ts).
 3. Motion: brush draw-on and the shutter page transition (GSAP, after the motion study is approved).
 4. Privacy page, social preview images and analytics. Cloudflare Turnstile goes on both forms before launch.

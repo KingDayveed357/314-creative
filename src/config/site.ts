@@ -29,8 +29,6 @@ export const foundingPartners = {
   /** e.g. "Friday 30 January". */
   decisionDate: process.env.NEXT_PUBLIC_FP_DECISION_DATE ?? "",
   places: 4,
-  /** Set to true once the founders' names are added to the team section. */
-  teamNamesOnPage: false,
 } as const;
 
 export function whatsappLink(text?: string) {
